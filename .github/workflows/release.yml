@@ -58,7 +58,13 @@ jobs:
         run: npm run tauri build -- --bundles nsis,msi
       - name: Build macOS disk image and app
         if: matrix.kind == 'macos'
-        run: npm run tauri build -- --bundles dmg
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Building a DMG uses the .app as temporary input and Tauri removes it
+          # after packaging. Build the standalone app second so both outputs exist.
+          npm run tauri build -- --bundles dmg
+          npm run tauri build -- --bundles app
       - name: Build Linux packages and standalone binary
         if: matrix.kind == 'linux'
         run: npm run tauri build -- --bundles deb,appimage
