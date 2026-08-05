@@ -1,0 +1,47 @@
+name: Funding or research partnership
+description: Start a public-safe conversation about sponsorship, grants, research, or collaboration.
+title: "[Funding]: "
+labels:
+  - funding
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for considering REMAP. Keep this form public-safe. Do not post contracts, financial details, unpublished proposals, personal documents, or institutional data.
+  - type: dropdown
+    id: opportunity
+    attributes:
+      label: Opportunity
+      options:
+        - Research grant partnership
+        - Doctoral studentship or scholarship
+        - Industrial research partnership
+        - Product sponsorship
+        - Commissioned capability
+        - Institutional pilot
+        - In-kind support or mentorship
+    validations:
+      required: true
+  - type: textarea
+    id: organisation
+    attributes:
+      label: Public-safe introduction
+      description: Name the organisation only if it is already safe to disclose, and briefly describe the opportunity.
+    validations:
+      required: true
+  - type: dropdown
+    id: private_contact
+    attributes:
+      label: Next step
+      options:
+        - Private contact requested
+        - A public response is sufficient
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included confidential, financial, personal, student, or unpublished institutional information.
+          required: true

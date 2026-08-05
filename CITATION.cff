@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference an authorised REMAP release in published work, please cite the software using this metadata."
+type: software
+title: "REMAP: Safe Offline Spreadsheet Mark Transfer"
+version: 0.1.0
+authors:
+  - family-names: "the-sudipta"
+    alias: "the-sudipta"
+repository-code: "https://github.com/the-sudipta/remap"
+url: "https://github.com/the-sudipta/remap"
+license: "LicenseRef-REMAP-Proprietary"
+abstract: >-
+  REMAP is an offline desktop application that matches records by configured
+  spreadsheet headers and safely transfers confirmed numeric marks between
+  Excel workbooks.
+keywords:
+  - spreadsheet
+  - record linkage
+  - education
+  - tauri
+  - rust

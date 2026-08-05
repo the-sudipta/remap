@@ -1,0 +1,50 @@
+name: Licensing enquiry
+description: Request contributor, commercial, institutional, redistribution, or other source-use permission.
+title: "[Licensing]: "
+labels:
+  - licensing
+body:
+  - type: markdown
+    attributes:
+      value: |
+        REMAP is source-visible proprietary software. Do not include confidential terms, credentials, student information, workbook content, or private documents in this public form.
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type
+      options:
+        - Contributor authorisation
+        - Commercial licence
+        - Institutional deployment
+        - Redistribution permission
+        - Integration or hosted use
+        - Trademark or branding permission
+        - Other written permission
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Public-safe summary
+      description: Explain the intended use without confidential details.
+      placeholder: We would like permission to…
+    validations:
+      required: true
+  - type: dropdown
+    id: private_contact
+    attributes:
+      label: Next step
+      options:
+        - Private contact requested
+        - A public response is sufficient
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand that submitting this enquiry does not grant permission.
+          required: true
+        - label: I have not included student data, workbook content, credentials, financial details, or confidential documents.
+          required: true

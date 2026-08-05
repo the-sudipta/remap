@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/the-sudipta/remap/security/advisories/new
+    about: Report security issues privately; never post exploit details or workbook data publicly.
+  - name: User guide
+    url: https://github.com/the-sudipta/remap/blob/main/docs/USER_GUIDE.md
+    about: Read the English + বাংলা walkthrough before opening a support request.

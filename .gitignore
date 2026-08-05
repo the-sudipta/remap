@@ -1,0 +1,38 @@
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Rust and Tauri build output
+src-tauri/target/
+
+# Local development files
+.tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Private or regulated workbook data
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.tsv
+!.github/**/*.yml
+
+# REMAP-generated backups and local release staging
+.remap_backups/
+release-local/

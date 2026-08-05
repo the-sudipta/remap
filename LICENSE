@@ -1,0 +1,104 @@
+REMAP PROPRIETARY SOURCE CODE LICENSE
+Version 1.0 — 5 August 2026
+
+Copyright (c) 2026 the-sudipta and REMAP contributors.
+All rights reserved.
+
+IMPORTANT: THIS IS A PROPRIETARY, SOURCE-VISIBLE LICENSE. IT IS NOT AN
+OPEN-SOURCE LICENSE AND DOES NOT GRANT PERMISSION TO USE THE SOURCE CODE.
+
+1. Scope
+
+This license applies to the REMAP source code, documentation, original visual
+assets, build scripts, configuration, and other original repository content
+(collectively, the "Source Materials"), except for third-party components that
+identify their own license terms.
+
+2. Reservation of rights
+
+The copyright holders reserve every right not expressly granted in a separate
+written agreement. Merely accessing, viewing, cloning, downloading, or forking
+this public repository does not grant a copyright or commercial license to the
+Source Materials. Rights that GitHub must provide under its applicable Terms of
+Service remain governed by those terms and do not create a broader license from
+the copyright holders.
+
+3. No permission to use the Source Materials
+
+Except where applicable law expressly permits an activity without permission,
+you may not, without prior written authorization from the relevant copyright
+holder:
+
+  a. compile, execute, use, reproduce, or copy the Source Materials;
+  b. modify, adapt, translate, merge, or create derivative works;
+  c. publish, distribute, transmit, sublicense, rent, lease, sell, host, or
+     otherwise make the Source Materials or derivative works available;
+  d. incorporate any Source Materials into another product, service, research
+     artifact, training corpus, dataset, model, or commercial offering;
+  e. remove or alter copyright, license, attribution, or proprietary notices;
+     or
+  f. represent that you are affiliated with, endorsed by, or acting for REMAP
+     or its maintainers.
+
+4. Official binary application
+
+This source-code license does not grant end-user rights to an official compiled
+REMAP application. Official binary distributions are offered, when applicable,
+under the separate REMAP End User License Agreement in EULA.md.
+
+5. Permission requests
+
+Permission may be granted only through an explicit written agreement from a
+person authorized to license the relevant rights. Instructions for requesting
+commercial, institutional, research, redistribution, or source-use permission
+are provided in COMMERCIAL-LICENSING.md. Silence, repository access, an issue
+reply, or acceptance of a pull request does not by itself grant permission.
+
+6. Contributions
+
+Contributions are not accepted under this license automatically. Any accepted
+contribution must satisfy CONTRIBUTING.md and the Contributor License Agreement
+in CLA.md. Contributors retain ownership of their contributions unless a
+separate signed assignment says otherwise.
+
+7. Third-party materials
+
+Third-party libraries, tools, fonts, runtime components, and other dependencies
+remain governed by their respective licenses. Nothing in this license restricts
+rights independently granted under those third-party licenses. See
+THIRD_PARTY_NOTICES.md and the dependency lockfiles.
+
+8. Names, marks, and branding
+
+No permission is granted to use the REMAP name, icon, logo, visual identity, or
+other project identifiers except for accurate, non-misleading reference to the
+unmodified project. See TRADEMARKS.md.
+
+9. No warranty
+
+THE SOURCE MATERIALS ARE PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY
+OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY,
+NON-INFRINGEMENT, OR ERROR-FREE OPERATION.
+
+10. Limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDERS,
+MAINTAINERS, AND CONTRIBUTORS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, CONSEQUENTIAL, OR DATA-LOSS DAMAGES ARISING
+FROM ACCESS TO OR USE OF THE SOURCE MATERIALS, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+11. Copyright boundaries
+
+This license protects the Source Materials as original expression. It does not
+claim ownership of abstract ideas, facts, procedures, methods of operation, or
+software independently created without copying protected REMAP expression.
+
+12. Severability
+
+If a provision is found unenforceable, it will be limited to the minimum extent
+necessary, and the remaining provisions will continue in effect.
+
+This custom license is provided as a project document and should be reviewed by
+qualified legal counsel before commercial enforcement or material reliance.

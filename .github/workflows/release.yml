@@ -1,0 +1,139 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows x64
+            artifact: remap-windows-x64
+            kind: windows
+            arch: x64
+          - os: macos-15-intel
+            label: macOS Intel
+            artifact: remap-macos-x64
+            kind: macos
+            arch: x64
+          - os: macos-15
+            label: macOS Apple Silicon
+            artifact: remap-macos-arm64
+            kind: macos
+            arch: arm64
+          - os: ubuntu-24.04
+            label: Linux x64
+            artifact: remap-linux-x64
+            kind: linux
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm test
+      - name: Build Windows installers and standalone executable
+        if: matrix.kind == 'windows'
+        run: npm run tauri build -- --bundles nsis,msi
+      - name: Build macOS disk image and app
+        if: matrix.kind == 'macos'
+        run: npm run tauri build -- --bundles dmg
+      - name: Build Linux packages and standalone binary
+        if: matrix.kind == 'linux'
+        run: npm run tauri build -- --bundles deb,appimage
+
+      - name: Stage Windows packages
+        if: matrix.kind == 'windows'
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          if (-not $version) { $version = 'manual' }
+          New-Item -ItemType Directory -Force -Path release-staging | Out-Null
+          Copy-Item src-tauri/target/release/remap.exe "release-staging/REMAP-$version-windows-x64-portable.exe"
+          $msi = Get-ChildItem src-tauri/target/release/bundle/msi/*.msi | Select-Object -First 1
+          $setup = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Copy-Item $msi.FullName "release-staging/REMAP-$version-windows-x64.msi"
+          Copy-Item $setup.FullName "release-staging/REMAP-$version-windows-x64-setup.exe"
+
+      - name: Stage macOS packages
+        if: matrix.kind == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          if [[ -z "$version" ]]; then version="manual"; fi
+          mkdir -p release-staging
+          dmg=$(find src-tauri/target/release/bundle/dmg -maxdepth 1 -name '*.dmg' -print -quit)
+          cp "$dmg" "release-staging/REMAP-$version-macos-${{ matrix.arch }}.dmg"
+          ditto -c -k --sequesterRsrc --keepParent \
+            src-tauri/target/release/bundle/macos/REMAP.app \
+            "release-staging/REMAP-$version-macos-${{ matrix.arch }}-standalone.zip"
+
+      - name: Stage Linux packages
+        if: matrix.kind == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          if [[ -z "$version" ]]; then version="manual"; fi
+          mkdir -p release-staging
+          deb=$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' -print -quit)
+          appimage=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage' -print -quit)
+          cp "$deb" "release-staging/REMAP-$version-linux-x64.deb"
+          cp "$appimage" "release-staging/REMAP-$version-linux-x64.AppImage"
+          cp src-tauri/target/release/remap "release-staging/remap"
+          chmod +x release-staging/remap
+          tar -C release-staging -czf "release-staging/REMAP-$version-linux-x64-standalone.tar.gz" remap
+          rm release-staging/remap
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: release-staging/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish verified assets
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: remap-*
+          path: release-artifacts
+          merge-multiple: true
+      - name: Create SHA-256 checksums
+        working-directory: release-artifacts
+        run: sha256sum REMAP-* > SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: release-artifacts/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
