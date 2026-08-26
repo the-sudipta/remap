@@ -25,7 +25,7 @@ strsim = "0.11.1"
 tauri = { version = "2.11.5", features = [] }
 tauri-plugin-dialog = "2.7.2"
 tauri-plugin-opener = "2.5.4"
-umya-spreadsheet = "=3.0.1"
+umya-spreadsheet = "=3.1.0"
 uuid = { version = "1", features = ["v4", "serde"] }
 
 [build-dependencies]
